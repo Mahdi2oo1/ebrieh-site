@@ -1,806 +1,688 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
 
-<title>عبريه | الرئيسية</title>
-<meta name="description" id="metaDesc" content="عبريه — يجمع خطوط النقل الجماعي الخاص والحكومي داخل المدن العراقية في مكان واحد." />
+  <title>عبريه | دليل خطوط النقل الجماعي في العراق</title>
+  <meta name="description" id="metaDesc" content="عبريه — يجمع خطوط النقل الجماعي الخاص والحكومي داخل المدن العراقية في مكان واحد مع الأجرة والوقت والمسافة وأبرز المحطات." />
 
-<!-- Open Graph -->
-<meta property="og:title" id="ogTitle" content="عبريه | الرئيسية" />
-<meta property="og:description" id="ogDesc" content="عبريه — دليل خطوط النقل داخل المدن العراقية في مكان واحد." />
-<meta property="og:type" content="website" />
-<meta property="og:image" content="preview.jpg" />
-<meta property="og:locale" content="ar_IQ" />
+  <!-- Open Graph -->
+  <meta property="og:title" id="ogTitle" content="عبريه | دليل خطوط النقل الجماعي في العراق" />
+  <meta property="og:description" id="ogDesc" content="عبريه — اعرف خطك خلال ثواني بدون إنترنت، مجاناً وبدون إعلانات." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="preview.jpg" />
+  <meta property="og:locale" content="ar_IQ" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="preview.jpg" />
+  <meta name="theme-color" content="#02393e" />
 
-<!-- Favicon -->
-<link rel="icon" href="favicon.png" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-<style>
-:root{
-  --bg:#edebdc;
-  --card:#ffffff;
-  --text:#02393e;
-  --muted:#415a5e;
-  --border:#d6d2c4;
-  --primary:#02393e;
-  --accent:#f4c430;
-  --white:#ffffff;
-  --shadow:0 10px 25px rgba(0,0,0,.06);
-  --radius:18px;
-}
-
-*{ box-sizing:border-box; }
-body{
-  margin:0;
-  font-family:system-ui,-apple-system,"Segoe UI",Arial,Tahoma,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  line-height:1.75;
-}
-a{ text-decoration:none; color:inherit; }
-.container{ max-width:980px; margin:0 auto; padding:0 16px; }
-
-/* Header */
-.topbar{
-  position:sticky; top:0; z-index:50;
-  background:var(--primary);
-  border-bottom:1px solid rgba(255,255,255,.14);
-}
-.topbar-inner{ display:flex; justify-content:center; padding:12px 0; }
-.nav{
-  display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center;
-}
-.nav a{
-  padding:8px 14px;
-  border:1px solid rgba(255,255,255,.18);
-  border-radius:999px;
-  background:rgba(255,255,255,.08);
-  font-size:14px; font-weight:800;
-  color:var(--white);
-  transition:.15s ease;
-  will-change:transform;
-}
-.nav a:hover{
-  border-color:rgba(255,255,255,.28);
-  transform:translateY(-1px);
-}
-.nav a.active{
-  background:var(--accent);
-  border-color:var(--accent);
-  color:var(--primary);
-}
-
-/* Language toggle */
-.lang-btn{
-  padding:8px 14px;
-  border-radius:999px;
-  border:1px solid rgba(255,255,255,.25);
-  background:transparent;
-  font-weight:900;
-  color:#fff;
-  cursor:pointer;
-  transition:.2s ease;
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  will-change:transform;
-}
-.lang-btn:hover{
-  background:var(--accent);
-  color:var(--primary);
-  transform:translateY(-1px);
-}
-.lang-btn i{ font-size:14px; }
-
-/* Cards */
-.hero{ padding:22px 0; }
-.hero-card,
-.card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  box-shadow:var(--shadow);
-  padding:20px;
-  margin-bottom:20px;
-}
-
-/* Headline */
-.headline h2{
-  margin:0 0 8px;
-  font-size:22px;
-  font-weight:950;
-  color:var(--primary);
-}
-.headline p{
-  margin:0;
-  color:var(--muted);
-  font-weight:700;
-  font-size:14px;
-}
-
-/* CTA row */
-.cta-row{
-  margin-top:16px;
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  align-items:center;
-}
-
-/* Download button (UPGRADED) */
-.download-btn{
-  position:relative;
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  padding:14px 18px;
-  border-radius:999px;
-  font-weight:950;
-  border:0;
-  cursor:pointer;
-  color:var(--primary);
-  background: linear-gradient(135deg, #FDFF2D87 0%, #FFFBD1 45%, #F4DA3094 100%);
-  box-shadow: 0 14px 30px rgba(244,196,48,.28);
-  transform:translateZ(0);
-  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
-  text-decoration:none;
-}
-.download-btn::after{
-  content:"";
-  position:absolute;
-  inset:-3px;
-  border-radius:999px;
-  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), rgba(255,255,255,0) 55%);
-  opacity:.65;
-  pointer-events:none;
-}
-.download-btn i{
-  width:34px;
-  height:34px;
-  border-radius:12px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  background:rgba(2, 57, 62, 0.1);
-}
-.download-btn:hover{
-  transform:translateY(-2px);
-  box-shadow: 0 18px 36px rgba(244,196,48,.38);
-  filter:saturate(1.05);
-}
-.download-btn:active{
-  transform:translateY(0px);
-  box-shadow: 0 10px 22px rgba(244,196,48,.24);
-}
-
-/* optional pulse */
-@keyframes pulseGlow{
-  0%,100%{ box-shadow:0 14px 30px rgba(244,196,48,.26); }
-  50%{ box-shadow:0 18px 38px rgba(244,196,48,.42); }
-}
-.download-btn.pulse{
-  animation:pulseGlow 2.2s ease-in-out infinite;
-}
-
-/* Secondary button */
-.secondary-btn{
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  padding:12px 16px;
-  border-radius:999px;
-  background:#fff;
-  color:var(--primary);
-  font-weight:950;
-  border:1px solid var(--border);
-  transition:.15s ease;
-  text-decoration:none;
-}
-.secondary-btn:hover{ transform:translateY(-1px); box-shadow:var(--shadow); }
-
-/* Badges */
-.badges{
-  display:flex; gap:10px; flex-wrap:wrap;
-  margin-top:14px;
-}
-.badge{
-  padding:8px 12px;
-  border-radius:999px;
-  font-size:12px;
-  font-weight:900;
-  background:var(--accent);
-  color:var(--primary);
-}
-
-/* Why */
-.why-grid{
-  margin-top:14px;
-  display:grid;
-  grid-template-columns:repeat(12,1fr);
-  gap:10px;
-}
-.why-box{
-  grid-column:span 6;
-  background:#fff;
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:14px;
-  box-shadow:var(--shadow);
-  display:flex;
-  gap:12px;
-  align-items:flex-start;
-}
-.why-ico{
-  width:38px;
-  height:38px;
-  border-radius:12px;
-  background:rgba(244,196,48,.25);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:var(--primary);
-  flex:0 0 auto;
-}
-.why-box h3{
-  margin:0 0 4px;
-  font-size:14px;
-  font-weight:950;
-  color:var(--primary);
-}
-.why-box p{
-  margin:0;
-  font-size:13px;
-  color:var(--muted);
-  font-weight:700;
-}
-@media(max-width:720px){
-  .why-box{ grid-column:span 12; }
-}
-
-/* Features */
-.feature-grid{
-  margin-top:18px;
-  display:grid;
-  grid-template-columns:repeat(12,1fr);
-  gap:10px;
-}
-.feature{
-  grid-column:span 6;
-  background:#fff;
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:14px;
-}
-.feature h3{
-  margin:0 0 4px;
-  font-size:15px;
-  font-weight:950;
-  color:var(--primary);
-}
-.feature p{
-  margin:0;
-  font-size:13px;
-  color:var(--muted);
-  font-weight:700;
-}
-@media(max-width:720px){
-  .feature{ grid-column:span 12; }
-}
-
-/* Cities */
-.city-grid{
-  display:grid;
-  grid-template-columns:repeat(12,1fr);
-  gap:12px;
-  margin-top:16px;
-}
-.city-card{
-  grid-column:span 6;
-  background:#fff;
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:16px;
-  box-shadow:var(--shadow);
-}
-.city-card h3{
-  margin:0 0 6px;
-  font-size:16px;
-  font-weight:950;
-  color:var(--primary);
-}
-.city-card p{
-  margin:0;
-  font-size:13px;
-  font-weight:700;
-  color:var(--muted);
-}
-.city-active{ border:2px solid var(--accent); }
-.city-coming{ opacity:.75; }
-
-.badge-active,
-.badge-coming{
-  display:inline-block;
-  margin-top:8px;
-  padding:4px 10px;
-  border-radius:999px;
-  font-size:11px;
-  font-weight:900;
-}
-.badge-active{
-  background:var(--accent);
-  color:var(--primary);
-}
-.badge-coming{
-  background:#eee;
-  color:var(--muted);
-}
-@media(max-width:720px){
-  .city-card{ grid-column:span 12; }
-}
-
-/* Social */
-.social-grid{
-  margin-top:14px;
-  display:grid;
-  grid-template-columns:repeat(12,1fr);
-  gap:10px;
-}
-.social-box{
-  grid-column:span 6;
-  background:#fff;
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:12px;
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-weight:900;
-  color:var(--primary);
-  transition:.2s;
-  will-change:transform;
-}
-.social-box:hover{
-  transform:translateY(-2px);
-  box-shadow:var(--shadow);
-}
-@media(max-width:720px){
-  .social-box{ grid-column:span 12; }
-}
-
-footer{
-  padding:18px 0 26px;
-  color:var(--muted);
-  font-weight:800;
-  font-size:12px;
-  text-align:center;
-}
-
-/* Fade-in on scroll */
-.fade{
-  opacity:0;
-  transform:translateY(10px);
-  transition:opacity .5s ease, transform .5s ease;
-}
-.fade.show{ opacity:1; transform:none; }
-
-/* Smooth language swap */
-.fade-swap{
-  opacity:0;
-  transform:translateY(2px);
-  transition:opacity .18s ease, transform .18s ease;
-}
-.fade-swap.show{ opacity:1; transform:none; }
-
-/* Scroll to top */
-#topBtn{
-  position:fixed;
-  bottom:18px;
-  right:18px;
-  width:44px;
-  height:44px;
-  border-radius:14px;
-  border:1px solid rgba(0,0,0,.05);
-  background:var(--accent);
-  color:var(--primary);
-  font-weight:950;
-  cursor:pointer;
-  display:none;
-  box-shadow:var(--shadow);
-}
-</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
 </head>
-
 <body>
 
 <header class="topbar">
-<div class="container">
-<div class="topbar-inner">
-<nav class="nav">
-  <a href="index.html" data-i18n="nav_home">الرئيسية</a>
-  <a href="about.html" data-i18n="nav_about">من نحن</a>
-  <a href="privacy.html" data-i18n="nav_privacy">سياسة الخصوصية</a>
-  <a href="terms.html" data-i18n="nav_terms">الشروط والأحكام</a>
-  <a href="faq.html">FAQ</a>
+  <div class="container">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/img/logo-mark.png" alt="" width="38" height="38" />
+        <span data-i18n="brand_name">عبريه</span>
+      </a>
 
-  <button id="langToggle" class="lang-btn" type="button" aria-label="Toggle language">
-    <i class="fa-solid fa-language"></i>
-    <span id="langLabel">EN</span>
-  </button>
-</nav>
-</div>
-</div>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navWrap" data-i18n-aria="menu_label" aria-label="القائمة">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="nav-wrap" id="navWrap">
+        <nav class="nav" aria-label="Main navigation">
+          <a href="index.html" data-i18n="nav_home">الرئيسية</a>
+          <a href="about.html" data-i18n="nav_about">من نحن</a>
+          <a href="faq.html" data-i18n="nav_faq">الأسئلة الشائعة</a>
+          <a href="privacy.html" data-i18n="nav_privacy">سياسة الخصوصية</a>
+          <a href="terms.html" data-i18n="nav_terms">الشروط والأحكام</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="nav-cta-btn" data-open-report>
+            <i class="fa-solid fa-flag"></i>
+            <span data-i18n="nav_report">أبلغ عن خط</span>
+          </button>
+
+          <button id="langToggle" class="lang-btn" type="button" data-i18n-aria="lang_aria" aria-label="تغيير اللغة">
+            <i class="fa-solid fa-globe"></i>
+            <span id="langLabel">EN</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 </header>
 
 <main class="container fade-swap show" id="pageRoot">
-<section class="hero">
 
-<!-- HERO -->
-<div class="hero-card fade">
-  <div class="headline">
-    <h2 data-i18n="hero_title">لا تتحيّر بدوخة الخطوط</h2>
-    <p data-i18n="hero_text">
-      عبريه يجمع لك خطوط النقل الجماعي الخاص والحكومي في مكان واحد،
-      من نقطة الانطلاق إلى الوصول، مع تفاصيل السعر، المسافة، والوقت.
-      بدل ما تسأل وتحتار... افتح التطبيق واعرف خطك خلال ثواني.
-    </p>
+  <!-- HERO -->
+  <section class="hero-shell">
+    <div class="hero-content">
+      <div class="hero-meta-line">
+        <span data-i18n="hero_eyebrow">تطبيق Android مجاني للمدن العراقية</span>
+        <span class="ver-tag" data-app-version>v1.0.0</span>
+      </div>
 
-    <div class="cta-row">
-      <a class="download-btn pulse" id="downloadBtn" href="#" target="_blank" rel="noopener">
-        <i class="fa-solid fa-download"></i>
-        <span data-i18n="cta_download">تحميل التطبيق</span>
+      <h1 data-i18n="hero_title">لا تتحيّر بدوخة الخطوط</h1>
+
+      <p class="hero-lead" data-i18n="hero_text">
+        عبريه يجمع لك خطوط النقل الجماعي الخاص والحكومي في مكان واحد، من نقطة الانطلاق إلى الوصول، مع تفاصيل الأجرة، المسافة، الوقت التقريبي، وأبرز المحطات. بدل ما تسأل وتحتار… افتح التطبيق واعرف خطك خلال ثوانٍ.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" id="downloadBtn" data-download-link href="#" target="_blank" rel="noopener">
+          <i class="fa-brands fa-android"></i>
+          <span data-i18n="cta_download">تحميل التطبيق (APK)</span>
+        </a>
+
+        <button type="button" class="btn btn-secondary" data-open-report>
+          <i class="fa-solid fa-plus"></i>
+          <span data-i18n="cta_suggest">اقترح خطاً</span>
+        </button>
+
+        <a class="btn btn-ghost" href="faq.html">
+          <span data-i18n="cta_faq">الأسئلة الشائعة</span>
+          <i class="fa-solid fa-circle-question"></i>
+        </a>
+      </div>
+
+      <div class="trust-strip">
+        <span class="trust-item"><i class="fa-solid fa-circle-check"></i><span data-i18n="trust_1">مجاني بالكامل</span></span>
+        <span class="trust-item"><i class="fa-solid fa-circle-check"></i><span data-i18n="trust_2">يعمل بدون إنترنت</span></span>
+        <span class="trust-item"><i class="fa-solid fa-circle-check"></i><span data-i18n="trust_3">بدون إعلانات</span></span>
+        <span class="trust-item"><i class="fa-solid fa-circle-check"></i><span data-i18n="trust_4">بدون تسجيل دخول</span></span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="phone-frame" aria-label="Interactive app preview">
+        <div class="phone-screen">
+          <div class="phone-topbar">
+            <span class="phone-topbar-title">
+              <img src="assets/img/logo-mark.png" alt="" width="22" height="22" />
+              <span data-i18n="brand_name">عبريه</span>
+            </span>
+            <span class="phone-offline">
+              <i class="fa-solid fa-bolt"></i>
+              <span data-i18n="mock_offline">يعمل أوفلاين</span>
+            </span>
+          </div>
+
+          <div class="phone-tabs" role="tablist">
+            <button type="button" class="preview-tab active" role="tab" aria-selected="true" data-preview="karbala" data-i18n="city_karbala_short">كربلاء</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="baghdad" data-i18n="city_baghdad">بغداد</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="najaf" data-i18n="city_najaf_short">النجف</button>
+          </div>
+
+          <div class="phone-body">
+            <div class="route-card-demo" id="previewCard">
+              <div class="route-head">
+                <div class="route-name" id="pvName">نموذج خط: كراج الموحد ← مركز المدينة</div>
+                <span class="route-type-tag" id="pvType">نقل خاص</span>
+              </div>
+
+              <div class="route-stats">
+                <div class="route-stat">
+                  <span class="route-stat-label" data-i18n="mock_fare">الأجرة</span>
+                  <span class="route-stat-val" id="pvFare">500 د.ع</span>
+                </div>
+                <div class="route-stat">
+                  <span class="route-stat-label" data-i18n="mock_time">الوقت</span>
+                  <span class="route-stat-val" id="pvTime">~20 د</span>
+                </div>
+                <div class="route-stat">
+                  <span class="route-stat-label" data-i18n="mock_dist">المسافة</span>
+                  <span class="route-stat-val" id="pvDist">6.5 كم</span>
+                </div>
+              </div>
+
+              <ul class="stops-list" id="pvStops">
+                <li>نقطة الانطلاق (كراج رئيسي)</li>
+                <li>ساحة / تقاطع محوري</li>
+                <li>شارع رئيسي قريب من الخدمات</li>
+                <li>الوجهة النهائية (مركز المدينة)</li>
+              </ul>
+
+              <div class="route-map-hint">
+                <span id="pvDir"><i class="fa-solid fa-arrows-left-right"></i> ذهاب / إياب</span>
+                <span><i class="fa-solid fa-map-location-dot"></i> <span data-i18n="mock_gmaps">Google Maps</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="preview-caption" data-i18n="mock_caption">معاينة توضيحية لطريقة عرض تفاصيل كل خط داخل التطبيق</p>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section fade">
+    <div class="section-header">
+      <div>
+        <h2 data-i18n="features_title">كل ما تحتاجه لاختيار خطك بسهولة</h2>
+        <p data-i18n="features_sub">مميزات واضحة وعملية صُمّمت لتجربة يومية سريعة داخل مدن العراق.</p>
+      </div>
+    </div>
+
+    <div class="features-grid">
+      <article class="feature-item">
+        <div class="feature-icon"><i class="fa-solid fa-route"></i></div>
+        <div>
+          <h3 data-i18n="f1_title">تفاصيل الخط كاملة</h3>
+          <p data-i18n="f1_text">تعرف على الأجرة، الوقت التقريبي، والمسافة لكل رحلة قبل أن تتحرك.</p>
+        </div>
+      </article>
+
+      <article class="feature-item">
+        <div class="feature-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div>
+          <h3 data-i18n="f2_title">أبرز المحطات والخريطة</h3>
+          <p data-i18n="f2_text">قائمة واضحة بنقاط المرور من البداية للنهاية مع رابط مسار مباشر على Google Maps.</p>
+        </div>
+      </article>
+
+      <article class="feature-item">
+        <div class="feature-icon"><i class="fa-solid fa-bus"></i></div>
+        <div>
+          <h3 data-i18n="f3_title">نوع المركبة والاتجاه</h3>
+          <p data-i18n="f3_text">تمييز دقيق بين خطوط النقل الحكومي والخاص وتوضيح اتجاه الرحلة (ذهاب / إياب).</p>
+        </div>
+      </article>
+
+      <article class="feature-item">
+        <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div>
+          <h3 data-i18n="f4_title">خصوصية كاملة وأوفلاين</h3>
+          <p data-i18n="f4_text">لا يطلب حساباً أو أذونات حساسة مثل الموقع أو الكاميرا، ويعمل دون الحاجة للإنترنت.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CITIES -->
+  <section class="section fade">
+    <div class="section-header">
+      <div>
+        <h2 data-i18n="cities_title">تغطية المدن</h2>
+        <p data-i18n="cities_text">كربلاء المقدسة هي المدينة الأساسية حالياً، وباقي المدن متوفرة وقيد الاستكمال بدعم مساهماتكم.</p>
+      </div>
+      <span class="section-meta" data-i18n="cities_count">5 مدن عراقية</span>
+    </div>
+
+    <div class="cities-grid">
+      <article class="city-card is-primary">
+        <div class="city-card-top">
+          <h3 data-i18n="c1_name">كربلاء المقدسة</h3>
+          <span class="city-status active" data-i18n="c1_badge">متوفر</span>
+        </div>
+        <p data-i18n="c1_desc">المدينة الأساسية للتطبيق مع تحديثات مستمرة للخطوط والمحطات.</p>
+        <button type="button" class="city-contribute" data-open-report data-city="karbala">
+          <i class="fa-solid fa-circle-plus"></i>
+          <span data-i18n="city_add_btn">أبلغ عن تحديث أو خط</span>
+        </button>
+      </article>
+
+      <article class="city-card">
+        <div class="city-card-top">
+          <h3 data-i18n="c2_name">بغداد</h3>
+          <span class="city-status progress" data-i18n="c_badge_prog">قيد الإكمال</span>
+        </div>
+        <p data-i18n="c2_desc">البيانات متوفرة جزئياً ويجري العمل على توسيعها وتغطية مناطق أكثر.</p>
+        <button type="button" class="city-contribute" data-open-report data-city="baghdad">
+          <i class="fa-solid fa-circle-plus"></i>
+          <span data-i18n="city_add_btn">أبلغ عن تحديث أو خط</span>
+        </button>
+      </article>
+
+      <article class="city-card">
+        <div class="city-card-top">
+          <h3 data-i18n="c3_name">النجف الأشرف</h3>
+          <span class="city-status progress" data-i18n="c_badge_prog">قيد الإكمال</span>
+        </div>
+        <p data-i18n="c3_desc">البيانات متوفرة جزئياً وتُحدَّث تدريجياً وفق الجمع الميداني والمساهمات.</p>
+        <button type="button" class="city-contribute" data-open-report data-city="najaf">
+          <i class="fa-solid fa-circle-plus"></i>
+          <span data-i18n="city_add_btn">أبلغ عن تحديث أو خط</span>
+        </button>
+      </article>
+
+      <article class="city-card">
+        <div class="city-card-top">
+          <h3 data-i18n="c4_name">بابل</h3>
+          <span class="city-status progress" data-i18n="c_badge_prog">قيد الإكمال</span>
+        </div>
+        <p data-i18n="c4_desc">البيانات متوفرة وقيد المراجعة لإضافة الخطوط الرئيسية والفرعية.</p>
+        <button type="button" class="city-contribute" data-open-report data-city="babylon">
+          <i class="fa-solid fa-circle-plus"></i>
+          <span data-i18n="city_add_btn">أبلغ عن تحديث أو خط</span>
+        </button>
+      </article>
+
+      <article class="city-card">
+        <div class="city-card-top">
+          <h3 data-i18n="c5_name">البصرة</h3>
+          <span class="city-status progress" data-i18n="c_badge_prog">قيد الإكمال</span>
+        </div>
+        <p data-i18n="c5_desc">البيانات متوفرة وقيد الإكمال بمشاركة المستخدمين المحليين.</p>
+        <button type="button" class="city-contribute" data-open-report data-city="basra">
+          <i class="fa-solid fa-circle-plus"></i>
+          <span data-i18n="city_add_btn">أبلغ عن تحديث أو خط</span>
+        </button>
+      </article>
+
+      <article class="city-card city-cta">
+        <h3 data-i18n="c_other_title">مدينتك غير موجودة؟</h3>
+        <p data-i18n="c_other_desc">ساعدنا في تغطية مدينتك عبر إرسال بيانات الخطوط التي تستخدمها يومياً.</p>
+        <button type="button" class="btn btn-primary" style="align-self:flex-start;margin-top:6px;padding:9px 16px;font-size:0.86rem;" data-open-report data-city="other">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span data-i18n="c_other_btn">ساهم الآن</span>
+        </button>
+      </article>
+    </div>
+  </section>
+
+  <!-- CHANGELOG / ROADMAP -->
+  <section class="section fade">
+    <div class="section-header">
+      <div>
+        <h2 data-i18n="cl_title">الإصدارات والخطط القادمة</h2>
+        <p data-i18n="cl_sub">شفافية كاملة حول التحديث الحالي وما نعمل عليه في الإصدارات المقبلة.</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-version">v1.0.0</span>
+          <span class="timeline-date" data-i18n="cl_v1_date">سبتمبر 2026</span>
+          <span class="timeline-badge live" data-i18n="cl_live">الإصدار الحالي</span>
+        </div>
+        <div class="timeline-body">
+          <h3 data-i18n="cl_v1_title">الإطلاق الأول لتطبيق عبريه</h3>
+          <ul>
+            <li data-i18n="cl_v1_1">عرض خطوط النقل في كربلاء المقدسة، مع بيانات أولية لبغداد والنجف وبابل والبصرة.</li>
+            <li data-i18n="cl_v1_2">تفاصيل الأجرة، الوقت التقريبي، المسافة، نوع المركبة، والاتجاه (ذهاب / إياب).</li>
+            <li data-i18n="cl_v1_3">رابط مسار على Google Maps لكل خط، والعمل الكامل بدون إنترنت وبدون إعلانات.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <span class="timeline-version" data-i18n="cl_next_label">القادم</span>
+          <span class="timeline-date" data-i18n="cl_next_date">قيد التطوير</span>
+          <span class="timeline-badge next" data-i18n="cl_planned">مخطط له</span>
+        </div>
+        <div class="timeline-body">
+          <h3 data-i18n="cl_next_title">تحسين التغطية والبحث الذكي</h3>
+          <ul>
+            <li data-i18n="cl_n_1">استكمال بيانات خطوط بغداد والنجف وبابل والبصرة وتوسيع المحطات.</li>
+            <li data-i18n="cl_n_2">تحسين البحث بين نقطتين واقتراح المسارات البديلة والتحويل بين الخطوط.</li>
+            <li data-i18n="cl_n_3">آلية أسرع لتحديث البيانات دون الحاجة لإعادة تحميل التطبيق بالكامل.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD BANNER -->
+  <section class="download-banner fade">
+    <div>
+      <h2 data-i18n="dl_title">جرّب عبريه الآن على هاتفك الأندرويد</h2>
+      <p data-i18n="dl_text">تحميل مباشر وآمن من صفحة الإصدارات الرسمية على GitHub بدون تسجيل أو إعلانات.</p>
+      <div class="cta-row" style="margin-bottom:0;">
+        <a class="btn btn-primary" data-download-link href="#" target="_blank" rel="noopener">
+          <i class="fa-solid fa-download"></i>
+          <span data-i18n="dl_btn">تحميل APK — v1.0.0</span>
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/Mahdi2oo1/ebrieh-site/releases/latest" target="_blank" rel="noopener">
+          <i class="fa-brands fa-github"></i>
+          <span data-i18n="dl_releases">صفحة الإصدارات</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="install-steps">
+      <h3 data-i18n="inst_title">خطوات التثبيت السريعة</h3>
+      <ol>
+        <li data-i18n="inst_1">اضغط على زر التحميل لتنزيل ملف التطبيق (APK).</li>
+        <li data-i18n="inst_2">افتح الملف ووافق على التثبيت من هذا المصدر إن طُلب منك.</li>
+        <li data-i18n="inst_3">افتح عبريه وابدأ بتصفح خطوط مدينتك فوراً بدون إنترنت.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FOLLOW -->
+  <section class="section fade">
+    <div class="section-header" style="margin-bottom:16px;">
+      <div>
+        <h2 data-i18n="follow_head">تابعنا على</h2>
+        <p data-i18n="follow_sub">آخر التحديثات والخطوط المضافة عبر حساباتنا الرسمية.</p>
+      </div>
+    </div>
+    <div class="social-grid">
+      <a class="social-box" href="https://t.me/eabrih" target="_blank" rel="noopener">
+        <i class="fa-brands fa-telegram"></i> Telegram
       </a>
-
-      <a class="secondary-btn" href="faq.html">
-        <i class="fa-solid fa-circle-question"></i>
-        <span data-i18n="cta_faq">الأسئلة الشائعة</span>
+      <a class="social-box" href="https://www.instagram.com/eabrih" target="_blank" rel="noopener">
+        <i class="fa-brands fa-instagram"></i> Instagram
+      </a>
+      <a class="social-box" href="https://www.facebook.com/share/1FpbNHPXDe/" target="_blank" rel="noopener">
+        <i class="fa-brands fa-facebook"></i> Facebook
+      </a>
+      <a class="social-box" href="https://www.linkedin.com/company/eabrih/" target="_blank" rel="noopener">
+        <i class="fa-brands fa-linkedin"></i> LinkedIn
       </a>
     </div>
-  </div>
-
-  <div class="badges">
-    <span class="badge" data-i18n="badge_1">مجاني بالكامل</span>
-    <span class="badge" data-i18n="badge_2">يعمل بدون إنترنت</span>
-    <span class="badge" data-i18n="badge_3">لا يوجد إعلانات</span>
-  </div>
-
-  <div class="feature-grid">
-    <div class="feature">
-      <h3 data-i18n="f1_title">تفاصيل الخط كاملة</h3>
-      <p data-i18n="f1_text">السعر، الوقت التقريبي، والمسافة لكل رحلة.</p>
-    </div>
-    <div class="feature">
-      <h3 data-i18n="f2_title">أبرز المحطات</h3>
-      <p data-i18n="f2_text">عرض واضح لنقاط المرور من البداية حتى النهاية.</p>
-    </div>
-    <div class="feature">
-      <h3 data-i18n="f3_title">نوع المركبة والاتجاه</h3>
-      <p data-i18n="f3_text">تمييز بين النقل الخاص والحكومي (ذهاب / إياب).</p>
-    </div>
-    <div class="feature">
-      <h3 data-i18n="f4_title">تغطية مدن متعددة</h3>
-      <p data-i18n="f4_text">التوسع مستمر لإضافة المزيد من المدن والخطوط.</p>
-    </div>
-  </div>
-</div>
-
-<!-- WHY -->
-<div class="hero-card fade">
-  <div class="headline">
-    <h2 data-i18n="why_title">لماذا عبريه؟</h2>
-    <p data-i18n="why_text">مميزات بسيطة لكنها مهمة لتجربة أفضل.</p>
-  </div>
-
-  <div class="why-grid">
-    <div class="why-box">
-      <div class="why-ico"><i class="fa-solid fa-map-location-dot"></i></div>
-      <div>
-        <h3 data-i18n="why_1_t">جميع الخطوط في مكان واحد</h3>
-        <p data-i18n="why_1_d">بدلاً من التشتت في مصادر متعددة.</p>
-      </div>
-    </div>
-
-    <div class="why-box">
-      <div class="why-ico"><i class="fa-solid fa-wifi-slash"></i></div>
-      <div>
-        <h3 data-i18n="why_2_t">يعمل بدون إنترنت</h3>
-        <p data-i18n="why_2_d">تصفح المعلومات حتى بدون اتصال.</p>
-      </div>
-    </div>
-
-    <div class="why-box">
-      <div class="why-ico"><i class="fa-solid fa-bolt"></i></div>
-      <div>
-        <h3 data-i18n="why_3_t">سريع وبسيط</h3>
-        <p data-i18n="why_3_d">واجهة واضحة للوصول للمعلومة بسرعة.</p>
-      </div>
-    </div>
-
-    <div class="why-box">
-      <div class="why-ico"><i class="fa-solid fa-user-shield"></i></div>
-      <div>
-        <h3 data-i18n="why_4_t">بدون تسجيل دخول</h3>
-        <p data-i18n="why_4_d">لا حسابات ولا خطوات مزعجة.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- CITIES -->
-<div class="hero-card fade">
-  <div class="headline">
-    <h2 data-i18n="cities_title">تغطية المدن</h2>
-    <p data-i18n="cities_text">كربلاء هي المدينة الأساسية، وباقي المدن متوفرة وقيد الإكمال.</p>
-  </div>
-
-  <div class="city-grid">
-    <div class="city-card city-active">
-      <h3 data-i18n="c1_name">كربلاء المقدسة</h3>
-      <p data-i18n="c1_desc">المدينة الأساسية للتطبيق.</p>
-      <span class="badge-active" data-i18n="c1_badge">متوفر</span>
-    </div>
-
-    <div class="city-card city-coming">
-      <h3 data-i18n="c2_name">بغداد</h3>
-      <p data-i18n="c2_desc">البيانات متوفرة وقيد الإكمال.</p>
-      <span class="badge-coming" data-i18n="c2_badge">قيد الإكمال</span>
-    </div>
-
-    <div class="city-card city-coming">
-      <h3 data-i18n="c3_name">النجف الأشرف</h3>
-      <p data-i18n="c3_desc">البيانات متوفرة وقيد الإكمال.</p>
-      <span class="badge-coming" data-i18n="c3_badge">قيد الإكمال</span>
-    </div>
-
-    <div class="city-card city-coming">
-      <h3 data-i18n="c4_name">بابل</h3>
-      <p data-i18n="c4_desc">البيانات متوفرة وقيد الإكمال.</p>
-      <span class="badge-coming" data-i18n="c4_badge">قيد الإكمال</span>
-    </div>
-
-    <div class="city-card city-coming">
-      <h3 data-i18n="c5_name">البصرة</h3>
-      <p data-i18n="c5_desc">البيانات متوفرة وقيد الإكمال.</p>
-      <span class="badge-coming" data-i18n="c5_badge">قيد الإكمال</span>
-    </div>
-  </div>
-</div>
-
-</section>
-
-<!-- FOLLOW -->
-<div class="card fade">
-  <h2 style="margin:0 0 10px;color:var(--primary);font-size:18px;" data-i18n="follow_head">تابعنا على</h2>
-  <div class="social-grid">
-    <a class="social-box" href="https://t.me/eabrih" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram</a>
-    <a class="social-box" href="https://www.instagram.com/eabrih" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
-    <a class="social-box" href="https://www.facebook.com/share/1FpbNHPXDe/" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a>
-    <a class="social-box" href="https://www.linkedin.com/company/eabrih/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
-  </div>
-</div>
-
-<footer class="fade">
-  © <span id="year"></span> <span data-i18n="footer_rights">عبريه — جميع الحقوق محفوظة.</span>
-</footer>
+  </section>
 
 </main>
 
-<button id="topBtn" aria-label="Back to top">↑</button>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>© <span id="year"></span> <span data-i18n="footer_rights">عبريه — جميع الحقوق محفوظة.</span></div>
+      <div class="footer-links">
+        <a href="about.html" data-i18n="nav_about">من نحن</a>
+        <a href="faq.html" data-i18n="nav_faq">الأسئلة الشائعة</a>
+        <a href="privacy.html" data-i18n="nav_privacy">سياسة الخصوصية</a>
+        <a href="terms.html" data-i18n="nav_terms">الشروط والأحكام</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="topBtn" type="button" data-i18n-aria="top_aria" aria-label="العودة للأعلى">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
 
 <script>
-/* ====== CONFIG ====== */
-const APP_DOWNLOAD_URL = "https://github.com/Mahdi2oo1/ebrieh-site/releases/download/v1.0.0/-v1-release.apk"; 
-const downloadBtn = document.getElementById("downloadBtn");
-if (downloadBtn) downloadBtn.href = APP_DOWNLOAD_URL;
+  window.PAGE_I18N = {
+    ar: {
+      page_title: "عبريه | دليل خطوط النقل الجماعي في العراق",
+      page_desc: "عبريه — يجمع خطوط النقل الجماعي الخاص والحكومي داخل المدن العراقية في مكان واحد مع الأجرة والوقت والمسافة وأبرز المحطات.",
+      og_title: "عبريه | دليل خطوط النقل الجماعي في العراق",
+      og_desc: "اعرف خطك خلال ثوانٍ بدون إنترنت، مجاناً وبدون إعلانات.",
 
-/* ====== Year ====== */
-const y=document.getElementById('year');
-if(y)y.textContent=new Date().getFullYear();
+      hero_eyebrow: "تطبيق Android مجاني للمدن العراقية",
+      hero_title: "لا تتحيّر بدوخة الخطوط",
+      hero_text: "عبريه يجمع لك خطوط النقل الجماعي الخاص والحكومي في مكان واحد، من نقطة الانطلاق إلى الوصول، مع تفاصيل الأجرة، المسافة، الوقت التقريبي، وأبرز المحطات. بدل ما تسأل وتحتار… افتح التطبيق واعرف خطك خلال ثوانٍ.",
+      cta_download: "تحميل التطبيق (APK)",
+      cta_suggest: "اقترح خطاً",
+      cta_faq: "الأسئلة الشائعة",
 
-/* ====== Active nav ====== */
-const current=(location.pathname.split('/').pop()||'index.html').toLowerCase();
-document.querySelectorAll('.nav a').forEach(a=>{
-  const href=(a.getAttribute('href')||'').toLowerCase();
-  if(href===current) a.classList.add('active');
-});
+      trust_1: "مجاني بالكامل",
+      trust_2: "يعمل بدون إنترنت",
+      trust_3: "بدون إعلانات",
+      trust_4: "بدون تسجيل دخول",
 
-/* ====== Scroll to top ====== */
-const topBtn = document.getElementById("topBtn");
-window.addEventListener("scroll", () => {
-  if (!topBtn) return;
-  topBtn.style.display = window.scrollY > 260 ? "inline-flex" : "none";
-});
-if (topBtn) topBtn.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+      mock_offline: "يعمل أوفلاين",
+      city_karbala_short: "كربلاء",
+      city_najaf_short: "النجف",
+      mock_fare: "الأجرة",
+      mock_time: "الوقت",
+      mock_dist: "المسافة",
+      mock_gmaps: "Google Maps",
+      mock_caption: "معاينة توضيحية لطريقة عرض تفاصيل كل خط داخل التطبيق",
 
-/* ====== Fade-in on scroll ====== */
-const faders=document.querySelectorAll(".fade");
-const io=new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting) e.target.classList.add("show");
-  });
-},{threshold:0.18});
-faders.forEach(el=>io.observe(el));
+      features_title: "كل ما تحتاجه لاختيار خطك بسهولة",
+      features_sub: "مميزات واضحة وعملية صُمّمت لتجربة يومية سريعة داخل مدن العراق.",
+      f1_title: "تفاصيل الخط كاملة",
+      f1_text: "تعرف على الأجرة، الوقت التقريبي، والمسافة لكل رحلة قبل أن تتحرك.",
+      f2_title: "أبرز المحطات والخريطة",
+      f2_text: "قائمة واضحة بنقاط المرور من البداية للنهاية مع رابط مسار مباشر على Google Maps.",
+      f3_title: "نوع المركبة والاتجاه",
+      f3_text: "تمييز دقيق بين خطوط النقل الحكومي والخاص وتوضيح اتجاه الرحلة (ذهاب / إياب).",
+      f4_title: "خصوصية كاملة وأوفلاين",
+      f4_text: "لا يطلب حساباً أو أذونات حساسة مثل الموقع أو الكاميرا، ويعمل دون الحاجة للإنترنت.",
 
-/* ====== i18n ====== */
-const translations = {
-  ar: {
-    page_title:"عبريه | الرئيسية",
-    page_desc:"عبريه — يجمع خطوط النقل الجماعي الخاص والحكومي داخل المدن العراقية في مكان واحد.",
-    og_title:"عبريه | الرئيسية",
-    og_desc:"عبريه — دليل خطوط النقل داخل المدن العراقية في مكان واحد.",
+      cities_title: "تغطية المدن",
+      cities_text: "كربلاء المقدسة هي المدينة الأساسية حالياً، وباقي المدن متوفرة وقيد الاستكمال بدعم مساهماتكم.",
+      cities_count: "5 مدن عراقية",
+      c1_name: "كربلاء المقدسة",
+      c1_badge: "متوفر",
+      c1_desc: "المدينة الأساسية للتطبيق مع تحديثات مستمرة للخطوط والمحطات.",
+      c2_name: "بغداد",
+      c2_desc: "البيانات متوفرة جزئياً ويجري العمل على توسيعها وتغطية مناطق أكثر.",
+      c3_name: "النجف الأشرف",
+      c3_desc: "البيانات متوفرة جزئياً وتُحدَّث تدريجياً وفق الجمع الميداني والمساهمات.",
+      c4_name: "بابل",
+      c4_desc: "البيانات متوفرة وقيد المراجعة لإضافة الخطوط الرئيسية والفرعية.",
+      c5_name: "البصرة",
+      c5_desc: "البيانات متوفرة وقيد الإكمال بمشاركة المستخدمين المحليين.",
+      c_badge_prog: "قيد الإكمال",
+      city_add_btn: "أبلغ عن تحديث أو خط",
+      c_other_title: "مدينتك غير موجودة؟",
+      c_other_desc: "ساعدنا في تغطية مدينتك عبر إرسال بيانات الخطوط التي تستخدمها يومياً.",
+      c_other_btn: "ساهم الآن",
 
-    nav_home:"الرئيسية",
-    nav_about:"من نحن",
-    nav_privacy:"سياسة الخصوصية",
-    nav_terms:"الشروط والأحكام",
+      cl_title: "الإصدارات والخطط القادمة",
+      cl_sub: "شفافية كاملة حول التحديث الحالي وما نعمل عليه في الإصدارات المقبلة.",
+      cl_v1_date: "سبتمبر 2026",
+      cl_live: "الإصدار الحالي",
+      cl_v1_title: "الإطلاق الأول لتطبيق عبريه",
+      cl_v1_1: "عرض خطوط النقل في كربلاء المقدسة، مع بيانات أولية لبغداد والنجف وبابل والبصرة.",
+      cl_v1_2: "تفاصيل الأجرة، الوقت التقريبي، المسافة، نوع المركبة، والاتجاه (ذهاب / إياب).",
+      cl_v1_3: "رابط مسار على Google Maps لكل خط، والعمل الكامل بدون إنترنت وبدون إعلانات.",
+      cl_next_label: "القادم",
+      cl_next_date: "قيد التطوير",
+      cl_planned: "مخطط له",
+      cl_next_title: "تحسين التغطية والبحث الذكي",
+      cl_n_1: "استكمال بيانات خطوط بغداد والنجف وبابل والبصرة وتوسيع المحطات.",
+      cl_n_2: "تحسين البحث بين نقطتين واقتراح المسارات البديلة والتحويل بين الخطوط.",
+      cl_n_3: "آلية أسرع لتحديث البيانات دون الحاجة لإعادة تحميل التطبيق بالكامل.",
 
-    hero_title:"لا تتحيّر بدوخة الخطوط",
-    hero_text:"عبريه يجمع لك خطوط النقل الجماعي الخاص والحكومي في مكان واحد، من نقطة الانطلاق إلى الوصول، مع تفاصيل السعر، المسافة، والوقت. بدل ما تسأل وتحتار... افتح التطبيق واعرف خطك خلال ثواني.",
-    cta_download:"تحميل التطبيق",
-    cta_faq:"الأسئلة الشائعة",
+      dl_title: "جرّب عبريه الآن على هاتفك الأندرويد",
+      dl_text: "تحميل مباشر وآمن من صفحة الإصدارات الرسمية على GitHub بدون تسجيل أو إعلانات.",
+      dl_btn: "تحميل APK — v1.0.0",
+      dl_releases: "صفحة الإصدارات",
+      inst_title: "خطوات التثبيت السريعة",
+      inst_1: "اضغط على زر التحميل لتنزيل ملف التطبيق (APK).",
+      inst_2: "افتح الملف ووافق على التثبيت من هذا المصدر إن طُلب منك.",
+      inst_3: "افتح عبريه وابدأ بتصفح خطوط مدينتك فوراً بدون إنترنت."
+    },
+    en: {
+      page_title: "Eabrih | Public Transit Route Guide in Iraq",
+      page_desc: "Eabrih brings public and private mass transit routes across Iraqi cities into one place with fare, time, distance, and key stops.",
+      og_title: "Eabrih | Public Transit Route Guide in Iraq",
+      og_desc: "Find your route in seconds offline — free and ad-free.",
 
-    badge_1:"مجاني بالكامل",
-    badge_2:"يعمل بدون إنترنت",
-    badge_3:"لا يوجد إعلانات",
+      hero_eyebrow: "Free Android app for Iraqi cities",
+      hero_title: "No more confusion with routes",
+      hero_text: "Eabrih brings public and private transport routes together in one place—from start to destination—with fare, distance, estimated time, and key stops. Instead of asking around… open the app and find your route in seconds.",
+      cta_download: "Download App (APK)",
+      cta_suggest: "Suggest a route",
+      cta_faq: "FAQ",
 
-    f1_title:"تفاصيل الخط كاملة",
-    f1_text:"السعر، الوقت التقريبي، والمسافة لكل رحلة.",
-    f2_title:"أبرز المحطات",
-    f2_text:"عرض واضح لنقاط المرور من البداية حتى النهاية.",
-    f3_title:"نوع المركبة والاتجاه",
-    f3_text:"تمييز بين النقل الخاص والحكومي (ذهاب / إياب).",
-    f4_title:"تغطية مدن متعددة",
-    f4_text:"التوسع مستمر لإضافة المزيد من المدن والخطوط.",
+      trust_1: "Completely free",
+      trust_2: "Works offline",
+      trust_3: "No ads",
+      trust_4: "No login required",
 
-    why_title:"لماذا عبريه؟",
-    why_text:"مميزات بسيطة لكنها مهمة لتجربة أفضل.",
-    why_1_t:"جميع الخطوط في مكان واحد",
-    why_1_d:"بدلاً من التشتت في مصادر متعددة.",
-    why_2_t:"يعمل بدون إنترنت",
-    why_2_d:"تصفح المعلومات حتى بدون اتصال.",
-    why_3_t:"سريع وبسيط",
-    why_3_d:"واجهة واضحة للوصول للمعلومة بسرعة.",
-    why_4_t:"بدون تسجيل دخول",
-    why_4_d:"لا حسابات ولا خطوات مزعجة.",
+      mock_offline: "Works offline",
+      city_karbala_short: "Karbala",
+      city_najaf_short: "Najaf",
+      mock_fare: "Fare",
+      mock_time: "Time",
+      mock_dist: "Distance",
+      mock_gmaps: "Google Maps",
+      mock_caption: "Illustrative preview of how each route card is displayed inside the app",
 
-    cities_title:"تغطية المدن",
-    cities_text:"كربلاء هي المدينة الأساسية، وباقي المدن متوفرة وقيد الإكمال.",
-    c1_name:"كربلاء المقدسة",
-    c1_desc:"المدينة الأساسية للتطبيق.",
-    c1_badge:"متوفر",
-    c2_name:"بغداد",
-    c2_desc:"البيانات متوفرة وقيد الإكمال.",
-    c2_badge:"قيد الإكمال",
-    c3_name:"النجف الأشرف",
-    c3_desc:"البيانات متوفرة وقيد الإكمال.",
-    c3_badge:"قيد الإكمال",
-    c4_name:"بابل",
-    c4_desc:"البيانات متوفرة وقيد الإكمال.",
-    c4_badge:"قيد الإكمال",
-    c5_name:"البصرة",
-    c5_desc:"البيانات متوفرة وقيد الإكمال.",
-    c5_badge:"قيد الإكمال",
+      features_title: "Everything you need to pick the right route",
+      features_sub: "Clear, practical features crafted for quick daily commuting in Iraqi cities.",
+      f1_title: "Full route details",
+      f1_text: "Check fare, estimated travel time, and distance for every trip before you leave.",
+      f2_title: "Key stops & map link",
+      f2_text: "A clear stop list from start to end with a direct Google Maps route link.",
+      f3_title: "Vehicle type & direction",
+      f3_text: "Distinguish public and private transport clearly, along with trip direction.",
+      f4_title: "Private & offline-first",
+      f4_text: "No account required, no sensitive permissions, and full offline browsing.",
 
-    follow_head:"تابعنا على",
-    footer_rights:"عبريه — جميع الحقوق محفوظة."
-  },
-  en: {
-    page_title:"Eabrih | Home",
-    page_desc:"Eabrih brings public and private transport routes across Iraqi cities into one place.",
-    og_title:"Eabrih | Home",
-    og_desc:"Transport routes across Iraqi cities in one place.",
+      cities_title: "City coverage",
+      cities_text: "Karbala is currently the primary city. Other cities are available and expanding with community help.",
+      cities_count: "5 Iraqi cities",
+      c1_name: "Karbala",
+      c1_badge: "Available",
+      c1_desc: "The main city in the app with ongoing updates to routes and stops.",
+      c2_name: "Baghdad",
+      c2_desc: "Partial data is live and actively expanding to cover more districts.",
+      c3_name: "Najaf",
+      c3_desc: "Partial data is live and updated gradually through field checks and reports.",
+      c4_name: "Babylon",
+      c4_desc: "Data is available and under review to add main and branch routes.",
+      c5_name: "Basra",
+      c5_desc: "Data is available and being completed with local contributors.",
+      c_badge_prog: "In progress",
+      city_add_btn: "Report update or route",
+      c_other_title: "Don't see your city?",
+      c_other_desc: "Help us bring Eabrih to your city by sharing routes you use every day.",
+      c_other_btn: "Contribute now",
 
-    nav_home:"Home",
-    nav_about:"About",
-    nav_privacy:"Privacy Policy",
-    nav_terms:"Terms & Conditions",
+      cl_title: "Releases & roadmap",
+      cl_sub: "Full transparency on the current version and what we are building next.",
+      cl_v1_date: "September 2026",
+      cl_live: "Latest release",
+      cl_v1_title: "Initial launch of Eabrih",
+      cl_v1_1: "Transport routes for Karbala, plus initial datasets for Baghdad, Najaf, Babylon, and Basra.",
+      cl_v1_2: "Fare, estimated time, distance, vehicle type, and direction details.",
+      cl_v1_3: "Google Maps route links, complete offline support, and zero ads.",
+      cl_next_label: "Next",
+      cl_next_date: "In progress",
+      cl_planned: "Planned",
+      cl_next_title: "Expanded coverage & smarter search",
+      cl_n_1: "Complete datasets and stop lists for Baghdad, Najaf, Babylon, and Basra.",
+      cl_n_2: "Improved point-to-point search and transfer suggestions between routes.",
+      cl_n_3: "Faster route data updates without requiring a full APK reinstall.",
 
-    hero_title:"No more confusion with routes",
-    hero_text:"Eabrih brings public and private transport routes together in one place—from start to destination—with fare, distance, and time details. Instead of asking around… open the app and find your route in seconds.",
-    cta_download:"Download the App",
-    cta_faq:"FAQ",
+      dl_title: "Try Eabrih on your Android phone",
+      dl_text: "Direct, safe download from our official GitHub Releases page — no sign-up, no ads.",
+      dl_btn: "Download APK — v1.0.0",
+      dl_releases: "View releases",
+      inst_title: "Quick install steps",
+      inst_1: "Tap the download button to save the APK file.",
+      inst_2: "Open the file and allow installation from this source if prompted.",
+      inst_3: "Launch Eabrih and browse your city's routes instantly offline."
+    }
+  };
 
-    badge_1:"Completely Free",
-    badge_2:"Works Offline",
-    badge_3:"No Ads",
+  /* Interactive route card preview (illustrative format examples) */
+  const PREVIEW_DATA = {
+    karbala: {
+      ar: {
+        name: "مثال خط: كراج رئيسي ← مركز المدينة",
+        type: "نقل خاص",
+        fare: "500 د.ع",
+        time: "~20 د",
+        dist: "6.5 كم",
+        dir: "ذهاب / إياب",
+        stops: ["نقطة الانطلاق (كراج رئيسي)", "تقاطع أو ساحة محورية", "شارع خدمات رئيسي", "الوجهة النهائية (مركز المدينة)"]
+      },
+      en: {
+        name: "Sample: Main Garage → City Center",
+        type: "Private",
+        fare: "500 IQD",
+        time: "~20 min",
+        dist: "6.5 km",
+        dir: "Round trip",
+        stops: ["Start point (Main garage)", "Central square / junction", "Main services street", "Destination (City center)"]
+      }
+    },
+    baghdad: {
+      ar: {
+        name: "مثال خط: ساحة رئيسية ← منطقة جامعية",
+        type: "نقل حكومي",
+        fare: "500 د.ع",
+        time: "~35 د",
+        dist: "11.2 كم",
+        dir: "ذهاب / إياب",
+        stops: ["محطة الانطلاق الرئيسية", "جسر أو تقاطع رئيسي", "قرب مستشفى / دائرة عامة", "الوصول (المنطقة الجامعية)"]
+      },
+      en: {
+        name: "Sample: Main Square → University Area",
+        type: "Public",
+        fare: "500 IQD",
+        time: "~35 min",
+        dist: "11.2 km",
+        dir: "Round trip",
+        stops: ["Main departure stop", "Key bridge / intersection", "Near hospital / public office", "Arrival (University area)"]
+      }
+    },
+    najaf: {
+      ar: {
+        name: "مثال خط: كراج المحافظة ← المدينة القديمة",
+        type: "نقل خاص",
+        fare: "500 د.ع",
+        time: "~18 د",
+        dist: "5.4 كم",
+        dir: "ذهاب فقط",
+        stops: ["الكراج الجنوبي / الشمالي", "تقاطع حيوي", "شارع تجاري رئيسي", "مدخل المدينة القديمة"]
+      },
+      en: {
+        name: "Sample: City Garage → Old City",
+        type: "Private",
+        fare: "500 IQD",
+        time: "~18 min",
+        dist: "5.4 km",
+        dir: "One way",
+        stops: ["North / South garage", "Major intersection", "Main commercial street", "Old city entrance"]
+      }
+    }
+  };
 
-    f1_title:"Full route details",
-    f1_text:"Fare, estimated time, and distance for each trip.",
-    f2_title:"Key stops",
-    f2_text:"A clear list of stops from start to finish.",
-    f3_title:"Vehicle type & direction",
-    f3_text:"Private vs public routes (round trip / one way).",
-    f4_title:"Multi-city coverage",
-    f4_text:"Continuous expansion to add more cities and routes.",
+  let activePreview = "karbala";
 
-    why_title:"Why Eabrih?",
-    why_text:"Simple features that make a big difference.",
-    why_1_t:"All routes in one place",
-    why_1_d:"No more scattered sources.",
-    why_2_t:"Works offline",
-    why_2_d:"Browse without internet.",
-    why_3_t:"Fast & simple",
-    why_3_d:"Clear UI for quick access.",
-    why_4_t:"No login required",
-    why_4_d:"No accounts, no hassle.",
+  function renderPreview(key, lang) {
+    const cityObj = PREVIEW_DATA[key] || PREVIEW_DATA.karbala;
+    const d = cityObj[lang] || cityObj.ar;
+    const nameEl = document.getElementById("pvName");
+    const typeEl = document.getElementById("pvType");
+    const fareEl = document.getElementById("pvFare");
+    const timeEl = document.getElementById("pvTime");
+    const distEl = document.getElementById("pvDist");
+    const dirEl = document.getElementById("pvDir");
+    const stopsEl = document.getElementById("pvStops");
 
-    cities_title:"City coverage",
-    cities_text:"Karbala is the main city. Other cities are available and being completed.",
-    c1_name:"Karbala",
-    c1_desc:"Main city for the app.",
-    c1_badge:"Available",
-    c2_name:"Baghdad",
-    c2_desc:"Data available and being completed.",
-    c2_badge:"In progress",
-    c3_name:"Najaf",
-    c3_desc:"Data available and being completed.",
-    c3_badge:"In progress",
-    c4_name:"Babylon",
-    c4_desc:"Data available and being completed.",
-    c4_badge:"In progress",
-    c5_name:"Basra",
-    c5_desc:"Data available and being completed.",
-    c5_badge:"In progress",
-
-    follow_head:"Follow us on",
-    footer_rights:"Eabrih — All rights reserved."
+    if (!nameEl) return;
+    nameEl.textContent = d.name;
+    typeEl.textContent = d.type;
+    fareEl.textContent = d.fare;
+    timeEl.textContent = d.time;
+    distEl.textContent = d.dist;
+    dirEl.innerHTML = `<i class="fa-solid fa-arrows-left-right"></i> ${d.dir}`;
+    stopsEl.innerHTML = d.stops.map((s) => `<li>${s}</li>`).join("");
   }
-};
 
-const pageRoot = document.getElementById("pageRoot");
-const toggleBtn = document.getElementById("langToggle");
-const langLabel = document.getElementById("langLabel");
-
-function detectDefaultLang(){
-  const saved = localStorage.getItem("lang");
-  if (saved === "ar" || saved === "en") return saved;
-  const browser = (navigator.language || "ar").toLowerCase();
-  return browser.startsWith("en") ? "en" : "ar";
-}
-
-function applyLanguage(lang){
-  if (pageRoot) pageRoot.classList.remove("show");
-
-  setTimeout(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
-    localStorage.setItem("lang", lang);
-
-    document.querySelectorAll("[data-i18n]").forEach(el=>{
-      const key = el.getAttribute("data-i18n");
-      const val = translations[lang] && translations[lang][key];
-      if (val) el.textContent = val;
+  document.querySelectorAll(".preview-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".preview-tab").forEach((t) => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      activePreview = tab.getAttribute("data-preview") || "karbala";
+      const curLang = localStorage.getItem("lang") || "ar";
+      renderPreview(activePreview, curLang);
     });
-
-    document.title = translations[lang].page_title;
-
-    const metaDesc = document.getElementById("metaDesc");
-    if (metaDesc) metaDesc.setAttribute("content", translations[lang].page_desc);
-
-    const ogTitle = document.getElementById("ogTitle");
-    if (ogTitle) ogTitle.setAttribute("content", translations[lang].og_title);
-
-    const ogDesc = document.getElementById("ogDesc");
-    if (ogDesc) ogDesc.setAttribute("content", translations[lang].og_desc);
-
-    if (langLabel) langLabel.textContent = (lang === "ar") ? "EN" : "AR";
-
-    if (pageRoot) pageRoot.classList.add("show");
-  }, 80);
-}
-
-if (toggleBtn) {
-  toggleBtn.addEventListener("click", ()=>{
-    const cur = localStorage.getItem("lang") || detectDefaultLang();
-    applyLanguage(cur === "ar" ? "en" : "ar");
   });
-}
 
-applyLanguage(detectDefaultLang());
+  window.onEabrihLangChange = (lang) => {
+    renderPreview(activePreview, lang);
+  };
 </script>
-
+<script src="assets/js/site.js"></script>
 </body>
 </html>
